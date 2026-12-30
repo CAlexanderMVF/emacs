@@ -13,13 +13,14 @@
 ;; set typeface
 (set-face-attribute 'default nil :font "IoskeleyMono Nerd Font Mono" :height 140) 
 
-(load-theme 'tango-dark)
+(load-theme 'doom-tomorrow-night)
 (set-face-attribute 'menu nil :inherit 'default)
 
 (global-set-key (kbd "<escape>")  'keyboard-escape-quit)
 
 ;; init package sources
 (require 'package)
+
 (setq package-archives '(("melpa" . "https://melpa.org/packages/")
 			 ("org" . "https://orgmode.org/elpa/")
 			 ("elpa" . "https://elpa.gnu.org/packages/")))
@@ -69,6 +70,8 @@
   :init (doom-modeline-mode 1)
   :custom ((doom-modeline-height 15)))
 
+(use-package doom-themes)
+
 (use-package rainbow-delimiters
     :hook (prog-mode . rainbow-delimiters-mode))
 
@@ -90,11 +93,12 @@
 
 (use-package helpful
   :custom
-  (counsel-describe-function-function #'helpfull-callable)
-  (counsel-describe-variable-function #'helpful-callable)
+  (counsel-describe-function-function #'helpful-callable)
+  (counsel-describe-variable-function #'helpful-variable)
   :bind
   ([remap describe-function] . counsel-describe-function)
   ([remap describe-command] . helpful-command)
+  ([remap describe-variable] . counsel-describe-variable)
   ([remap describe-key] . helpful-key))
 
 
